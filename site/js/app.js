@@ -160,10 +160,34 @@ const esc = escapeHtml;
 // Roteador e Renderização de Páginas
 // -------------------------------------------------------------
 
+const ROUTE_TITLES = {
+  inicio: "E(CA)² · Centro Acadêmico de Eng. de Controle e Automação – UERGS",
+  curso: "Sobre o Curso & Matrizes PPC · E(CA)² UERGS",
+  perfil: "Meu Histórico & Progresso · E(CA)² UERGS",
+  matricula: "Simulador de Matrícula · E(CA)² UERGS",
+  registro: "Cadastro & Credencial PCB · E(CA)² UERGS",
+  eventos: "Eventos & Calendário Acadêmico · E(CA)² UERGS",
+  shop: "Lojinha Oficial · E(CA)² UERGS",
+  ca: "Quem Somos & Gestão · E(CA)² UERGS",
+  sobre: "Quem Somos & Gestão · E(CA)² UERGS",
+  documentos: "Estatutos & Documentos PDF · E(CA)² UERGS",
+  estatutos: "Estatutos & Documentos PDF · E(CA)² UERGS",
+  transparencia: "Transparência & Contas · E(CA)² UERGS",
+  ouvidoria: "Fale com o CA / Ouvidoria · E(CA)² UERGS",
+  mural: "Mural de Demandas & Sugestões · E(CA)² UERGS",
+  enquetes: "Enquetes da Comunidade · E(CA)² UERGS",
+  forum: "Fórum dos Estudantes · E(CA)² UERGS",
+  faq: "Guia do Calouro & FAQ · E(CA)² UERGS",
+  admin: "Painel Administrativo · E(CA)² UERGS"
+};
+
 function navigate(route, id = null) {
   const prevRoute = currentRoute;
   currentRoute = route;
   topicDetailId = id;
+  if (typeof document !== "undefined") {
+    document.title = ROUTE_TITLES[route] || ROUTE_TITLES.inicio;
+  }
   if (route === "curso") {
     currentCursoTab = id || "perfil";
   } else if (route === "perfil") {
@@ -246,27 +270,28 @@ async function renderCurrentView(prevRoute = null) {
   const root = document.getElementById("app-root");
   if (!root) return;
 
-  // Fast-path 1: Troca instantânea entre submenus do Curso (#curso/*)
-  if (prevRoute === "curso" && currentRoute === "curso") {
-    const cursoSlot = document.getElementById("curso-tab-content");
-    if (cursoSlot) {
-      const { renderCursoTabContentHtml, setupCursoInteractions } = await import("./modules/curso.js");
-      cursoSlot.innerHTML = renderCursoTabContentHtml(currentCursoTab);
-      setupCursoInteractions(currentCursoTab, store, showToast);
+  try {
+    // Fast-path 1: Troca instantânea entre submenus do Curso (#curso/*)
+    if (prevRoute === "curso" && currentRoute === "curso") {
+      const cursoSlot = document.getElementById("curso-tab-content");
+      if (cursoSlot) {
+        const { renderCursoTabContentHtml, setupCursoInteractions } = await import("./modules/curso.js");
+        cursoSlot.innerHTML = renderCursoTabContentHtml(currentCursoTab);
+        setupCursoInteractions(currentCursoTab, store, showToast);
+        return;
+      }
+    }
+
+    // Fast-path 2: Troca instantânea entre submenus do Perfil (#perfil, #matricula, #registro)
+    const profileRoutes = ["perfil", "matricula", "registro"];
+    if (profileRoutes.includes(prevRoute) && profileRoutes.includes(currentRoute) && activePerfilTabSwitcher && document.getElementById("perfil-tab-content")) {
+      activePerfilTabSwitcher(currentProfileTab);
       return;
     }
-  }
 
-  // Fast-path 2: Troca instantânea entre submenus do Perfil (#perfil, #matricula, #registro)
-  const profileRoutes = ["perfil", "matricula", "registro"];
-  if (profileRoutes.includes(prevRoute) && profileRoutes.includes(currentRoute) && activePerfilTabSwitcher && document.getElementById("perfil-tab-content")) {
-    activePerfilTabSwitcher(currentProfileTab);
-    return;
-  }
+    activePerfilTabSwitcher = null;
 
-  activePerfilTabSwitcher = null;
-
-  switch (currentRoute) {
+    switch (currentRoute) {
     case "admin": {
       const { renderAdminHtml, setupAdminInteractions } = await import("./modules/admin.js");
       root.innerHTML = renderAdminHtml(getAuth());
@@ -363,6 +388,27 @@ async function renderCurrentView(prevRoute = null) {
       root.innerHTML = renderHomeHtml();
       setupHomeInteractions();
       break;
+    }
+  } catch (err) {
+    console.error("[Router Error Boundary]", err);
+    root.innerHTML = `
+      <section class="section">
+        <div class="container" style="max-width: 620px; text-align: center;">
+          <div class="card" style="padding: 2.25rem; border: 1px solid var(--border-strong);">
+            <span class="badge amber" style="margin-bottom: .75rem;">MÓDULO INDISPONÍVEL</span>
+            <h2 style="margin: 0 0 .6rem;">Não foi possível carregar esta página</h2>
+            <p class="small muted" style="margin: 0 0 1.5rem;">
+              Verifique sua conexão com a internet ou recarregue o módulo. (${escapeHtml(err?.message || "Erro de rede")})
+            </p>
+            <div class="row" style="justify-content: center; gap: .75rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-retry-route">Tentar Novamente</button>
+              <a href="#inicio" class="btn btn-ghost btn-sm">Voltar ao Início</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+    document.getElementById("btn-retry-route")?.addEventListener("click", () => renderCurrentView(null));
   }
 }
 

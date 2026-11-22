@@ -345,6 +345,9 @@ async function createSupabaseStore() {
       requireUser();
       if (!state.isAdmin) throw new Error("Apenas membros ativos da diretoria podem eleger administradores.");
       const clean = String(email).trim().toLowerCase();
+      try {
+        await sb.rpc("grant_admin_by_email", { target_email: clean });
+      } catch { /* fallback local se RPC ainda não foi aplicada */ }
       const current = this.getApprovedAdmins();
       if (!current.includes(clean)) {
         current.push(clean);
@@ -359,6 +362,9 @@ async function createSupabaseStore() {
       requireUser();
       if (!state.isAdmin) throw new Error("Apenas membros ativos da diretoria podem revogar privilégios administrativos.");
       const clean = String(email).trim().toLowerCase();
+      try {
+        await sb.rpc("revoke_admin_by_email", { target_email: clean });
+      } catch { /* fallback local se RPC ainda não foi aplicada */ }
       const updated = this.getApprovedAdmins().filter((e) => e.toLowerCase() !== clean);
       localStorage.setItem("eca2_approved_admins", JSON.stringify(updated));
       try {

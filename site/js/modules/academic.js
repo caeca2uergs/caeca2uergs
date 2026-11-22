@@ -321,7 +321,26 @@ function getAllCascadedUnlocks(code, unlocksMap, visited = new Set()) {
 }
 
 /**
- * Detecta choque de horários entre matérias selecionadas na grade simulada
+ * Extrai dias normalizados (seg, ter, qua, qui, sex, sab) e intervalo de minutos de uma disciplina
+ */
+function parseDayTokens(diaStr = "") {
+  const norm = cleanStr(diaStr);
+  const tokens = ["seg", "ter", "qua", "qui", "sex", "sab"].filter((d) => norm.includes(d));
+  return tokens.length > 0 ? tokens : (norm ? [norm] : []);
+}
+
+function parseTimeRangeMinutes(horarioStr = "") {
+  const matches = String(horarioStr || "").match(/(\d{1,2}):(\d{2})/g);
+  if (!matches || matches.length < 2) return null;
+  const toMin = (hhmm) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  };
+  return [toMin(matches[0]), toMin(matches[1])];
+}
+
+/**
+ * Detecta choque de horários (exatos ou sobreposições parciais) entre matérias selecionadas
  */
 export function detectScheduleConflicts(selectedCourses = []) {
   const conflicts = [];
@@ -330,15 +349,24 @@ export function detectScheduleConflicts(selectedCourses = []) {
       const c1 = selectedCourses[i];
       const c2 = selectedCourses[j];
 
-      if (c1.dia && c2.dia && c1.dia === c2.dia) {
-        // Mesmo dia! Checa sobreposição de horário
-        if (c1.horario && c2.horario && c1.horario === c2.horario) {
+      const days1 = parseDayTokens(c1.dia);
+      const days2 = parseDayTokens(c2.dia);
+      const sharedDays = days1.filter((d) => days2.includes(d));
+
+      if (sharedDays.length > 0) {
+        const r1 = parseTimeRangeMinutes(c1.horario);
+        const r2 = parseTimeRangeMinutes(c2.horario);
+        const hasOverlap = (r1 && r2)
+          ? (r1[0] < r2[1] && r2[0] < r1[1])
+          : (c1.horario && c2.horario && c1.horario === c2.horario);
+
+        if (hasOverlap) {
           conflicts.push({
             c1: c1.code,
             c2: c2.code,
-            dia: c1.dia,
-            horario: c1.horario,
-            motivo: `Conflito de horário no mesmo dia (${c1.dia} das ${c1.horario}) entre ${c1.code} e ${c2.code}`
+            dia: sharedDays.join("/").toUpperCase(),
+            horario: `${c1.horario} ∩ ${c2.horario}`,
+            motivo: `Conflito de horário (${sharedDays.join("/").toUpperCase()}: ${c1.horario} vs ${c2.horario}) entre ${c1.code} e ${c2.code}`
           });
         }
       }

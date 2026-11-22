@@ -45,6 +45,39 @@ returns boolean language sql stable security definer set search_path = public as
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
 
+-- Governança real de Diretoria no banco (somente admins ativos podem promover/revogar)
+create or replace function public.grant_admin_by_email(target_email text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid;
+begin
+  if not public.is_admin() then
+    raise exception 'Permissão negada: apenas administradores podem eleger novos membros.';
+  end if;
+  select id into v_uid from auth.users where lower(email) = lower(trim(target_email)) limit 1;
+  if v_uid is null then
+    return false;
+  end if;
+  insert into public.admins (user_id) values (v_uid) on conflict do nothing;
+  return true;
+end $$;
+
+create or replace function public.revoke_admin_by_email(target_email text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid;
+begin
+  if not public.is_admin() then
+    raise exception 'Permissão negada: apenas administradores podem revogar privilégios.';
+  end if;
+  select id into v_uid from auth.users where lower(email) = lower(trim(target_email)) limit 1;
+  if v_uid is null then
+    return false;
+  end if;
+  delete from public.admins where user_id = v_uid;
+  return true;
+end $$;
+
 -- Cria o perfil automaticamente quando alguém faz o primeiro login
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$

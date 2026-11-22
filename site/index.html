@@ -6,21 +6,23 @@
   <title>E(CA)² · Centro Acadêmico de Eng. de Controle e Automação – UERGS</title>
   <meta name="description" content="Portal oficial do Centro Acadêmico de Engenharia de Controle e Automação da UERGS Porto Alegre (E(CA)²). Matrizes PPCs, simulador de matrícula, calendário acadêmico e comunidade discente.">
   <meta name="theme-color" content="#0284c7">
+  <link rel="canonical" href="https://eca2uergs.vercel.app/">
   
   <!-- Open Graph / Compartilhamento no WhatsApp, Instagram & Redes Sociais -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eca2uergs.vercel.app/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="E(CA)² · Centro Acadêmico UERGS">
   <meta property="og:title" content="E(CA)² · Centro Acadêmico de Eng. de Controle e Automação – UERGS">
   <meta property="og:description" content="Portal oficial do Centro Acadêmico de Engenharia de Controle e Automação – UERGS. Matrizes PPCs, simulador de matrícula e comunidade discente.">
-  <meta property="og:image" content="img/hero_estudantes.jpg">
+  <meta property="og:image" content="https://eca2uergs.vercel.app/img/hero_estudantes.jpg">
   <meta property="og:image:alt" content="Estudantes de Engenharia de Controle e Automação da UERGS">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="E(CA)² · Centro Acadêmico de Eng. de Controle e Automação – UERGS">
   <meta name="twitter:description" content="Portal oficial do Centro Acadêmico de Engenharia de Controle e Automação – UERGS. Matrizes PPCs, simulador de matrícula e comunidade discente.">
-  <meta name="twitter:image" content="img/hero_estudantes.jpg">
+  <meta name="twitter:image" content="https://eca2uergs.vercel.app/img/hero_estudantes.jpg">
   
   <!-- Favicon Oficial E(CA)² (Opção 2: Microchip de Silício & Automação) -->
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=chip2">
@@ -35,9 +37,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/styles.css?v=20261031_futurist_v1">
-  <link rel="stylesheet" href="css/admin.css?v=20261031_futurist_v1">
 </head>
 <body>
+  <a href="#app-root" class="skip-link" style="position:absolute;left:-9999px;top:0;z-index:9999;background:var(--cyan);color:#000;padding:.5rem 1rem;font-weight:700;border-radius:4px;" onfocus="this.style.left='1rem';this.style.top='1rem';" onblur="this.style.left='-9999px';">Pular para o conteúdo principal</a>
 
   <!-- Superfície Atmosférica de Chassi -->
   <div class="bg-fx" aria-hidden="true"></div>
@@ -220,7 +222,7 @@
             <button type="button" class="small text-cyan" id="btn-toggle-auth-pwd" style="background: none; border: none; cursor: pointer; padding: 0; font-size: .78rem; text-decoration: underline;">Mostrar Senha</button>
           </div>
           <input type="password" id="auth-password" name="password" placeholder="Digite sua senha de acesso" required autocomplete="current-password">
-          <span class="hint" id="auth-password-hint">O Super Admin deve usar a senha credenciada. Para novos estudantes, a senha digitada será salva no cadastro.</span>
+          <span class="hint" id="auth-password-hint">Digite sua senha cadastrada ou defina uma senha segura no primeiro acesso.</span>
           <span class="err" id="auth-password-err">A senha deve ter no mínimo 6 caracteres.</span>
         </div>
 

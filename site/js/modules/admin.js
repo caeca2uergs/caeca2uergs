@@ -25,9 +25,24 @@ let activeTab = "dashboard";
 let searchQuery = "";
 
 /**
+ * Injeta css/admin.css sob demanda (evita bloqueio de renderização para visitantes comuns)
+ */
+function ensureAdminStyles() {
+  if (typeof document === "undefined") return;
+  if (!document.getElementById("eca2-admin-css")) {
+    const link = document.createElement("link");
+    link.id = "eca2-admin-css";
+    link.rel = "stylesheet";
+    link.href = "css/admin.css?v=20261122_v1";
+    document.head.appendChild(link);
+  }
+}
+
+/**
  * Renderiza o Shell HTML do Painel Administrativo
  */
 export function renderAdminHtml(auth) {
+  ensureAdminStyles();
   const isLogged = !!auth.user;
   const isAdmin = auth.isAdmin;
   const userName = auth.profile?.display_name || auth.user?.email || "Visitante";
