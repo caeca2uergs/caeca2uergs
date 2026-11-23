@@ -163,34 +163,88 @@
   </main>
 
   <!-- Rodapé -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand" style="margin-bottom: .5rem;">
-          <img src="img/logo_option2_microchip.jpg" alt="Logo E(CA)² Microchip" class="brand-logo-img" width="34" height="34" style="width: 34px; height: 34px;">
-          <strong>E(CA)² · Centro Acadêmico</strong>
-        </div>
-        <p class="small muted" style="max-width: 420px; margin: 0 0 .35rem;">
-          Construído pelos estudantes de Engenharia de Controle e Automação da UERGS Unidade Porto Alegre.
-          <em>"Sem feedback não há controle."</em>
-        </p>
-        <p class="small muted" style="margin: 0; font-size: .8rem; opacity: .85;">
-          Rua Washington Luiz, 675, Centro Histórico, Porto Alegre – RS
-        </p>
-      </div>
-      <div>
-        <div class="social-row" id="footer-social-links">
-          <!-- Links sociais gerados via app.js -->
-        </div>
-        <div style="margin-top: .75rem; text-align: right;">
-          <p class="small muted" style="margin: 0 0 .35rem;">
-            Base Legal: Lei Federal nº 7.395/1985 · Apartidário & Gratuito
+  <footer class="site-footer" aria-label="Rodapé institucional">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Coluna 1: Identidade & Contato -->
+        <div class="footer-brand-col">
+          <a href="#inicio" class="brand footer-brand" title="Voltar ao início">
+            <img src="img/logo_option2_microchip.jpg" alt="Logo E(CA)² Microchip" class="brand-logo-img" width="38" height="38">
+            <div>
+              <span>E(CA)² // UERGS</span>
+              <small>CONTROLE &amp; AUTOMAÇÃO</small>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Entidade representativa oficial dos estudantes de Engenharia de Controle e Automação da UERGS — Unidade Porto Alegre.
+            <span class="footer-motto">"Sem feedback não há controle."</span>
           </p>
-          <div class="row" style="justify-content: flex-end; gap: .5rem; align-items: center;">
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-open-lgpd" style="padding: .2rem .65rem; font-size: .75rem; border-color: var(--border); display: inline-flex; align-items: center; gap: .3rem;">
-              Privacidade & LGPD (Lei 13.709/18)
-            </button>
+          <div class="footer-meta-list">
+            <div class="footer-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Rua Washington Luiz, 675 · Centro Histórico, Porto Alegre – RS</span>
+            </div>
+            <div class="footer-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:ca.eca2.uergs@gmail.com" class="footer-email-link">ca.eca2.uergs@gmail.com</a>
+              <button type="button" class="footer-copy-btn" id="btn-footer-copy-email" title="Copiar e-mail oficial" aria-label="Copiar e-mail oficial">COPIAR</button>
+            </div>
           </div>
+          <div class="social-row footer-social-row" id="footer-social-links">
+            <!-- Links sociais gerados via app.js -->
+          </div>
+        </div>
+
+        <!-- Coluna 2: Curso & PPC -->
+        <nav class="footer-col" aria-label="Links do Curso">
+          <h3 class="footer-heading">CURSO &amp; PPC</h3>
+          <ul class="footer-links">
+            <li><a href="#curso"><span class="footer-code">01</span> Sobre o Curso</a></li>
+            <li><a href="#curso/arvore"><span class="footer-code">02</span> Matriz &amp; Árvores PPC</a></li>
+            <li><a href="#matricula"><span class="footer-code">03</span> Simulador de Matrícula</a></li>
+            <li><a href="#curso/labs"><span class="footer-code">04</span> Laboratórios &amp; Bancadas</a></li>
+            <li><a href="#curso/estagios"><span class="footer-code">05</span> Estágios, TCC &amp; CREA</a></li>
+          </ul>
+        </nav>
+
+        <!-- Coluna 3: Centro Acadêmico -->
+        <nav class="footer-col" aria-label="Links do Centro Acadêmico">
+          <h3 class="footer-heading">CENTRO ACADÊMICO</h3>
+          <ul class="footer-links">
+            <li><a href="#ca"><span class="footer-code">01</span> Quem Somos &amp; Gestão</a></li>
+            <li><a href="#documentos"><span class="footer-code">02</span> Estatuto &amp; Documentos</a></li>
+            <li><a href="#transparencia"><span class="footer-code">03</span> Transparência &amp; Contas</a></li>
+            <li><a href="#ouvidoria"><span class="footer-code">04</span> Ouvidoria Discente</a></li>
+            <li><a href="#shop"><span class="footer-code">05</span> Lojinha Oficial</a></li>
+          </ul>
+        </nav>
+
+        <!-- Coluna 4: Comunidade & UERGS -->
+        <nav class="footer-col" aria-label="Links da Comunidade e UERGS">
+          <h3 class="footer-heading">COMUNIDADE &amp; UERGS</h3>
+          <ul class="footer-links">
+            <li><a href="#eventos"><span class="footer-code">01</span> Eventos &amp; Agenda</a></li>
+            <li><a href="#mural"><span class="footer-code">02</span> Mural de Demandas</a></li>
+            <li><a href="#forum"><span class="footer-code">03</span> Fórum dos Estudantes</a></li>
+            <li><a href="#faq"><span class="footer-code">04</span> Guia do Calouro &amp; FAQ</a></li>
+            <li><a href="https://academico.uergs.edu.br/core/login" target="_blank" rel="noopener"><span class="footer-code">EXT</span> Portal do Aluno UERGS ↗</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Barra Inferior de Telemetria & Conformidade -->
+      <div class="footer-bottom">
+        <div class="footer-telemetry">
+          <span class="footer-led" aria-hidden="true"></span>
+          <span>GESTÃO 2026/2027 · LEI FEDERAL Nº 7.395/1985 · APARTIDÁRIO &amp; GRATUITO</span>
+        </div>
+        <div class="footer-bottom-actions">
+          <button type="button" class="btn btn-ghost btn-sm footer-action-btn" id="btn-open-lgpd">
+            Privacidade &amp; LGPD (Lei 13.709/18)
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm footer-action-btn" id="btn-back-to-top" aria-label="Voltar ao topo da página">
+            ↑ TOPO
+          </button>
         </div>
       </div>
     </div>

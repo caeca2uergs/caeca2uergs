@@ -2499,15 +2499,26 @@ async function init() {
     document.getElementById("btn-reset-demo")?.addEventListener("click", () => store.resetDemo());
   }
 
-  // Links Sociais no Rodapé
+  // Links Sociais e Ações do Rodapé
   const footerSocial = document.getElementById("footer-social-links");
   if (footerSocial) {
     footerSocial.innerHTML = `
-      ${CONFIG.SOCIAL.instagram ? `<a href="${CONFIG.SOCIAL.instagram}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram</a>` : ''}
-      ${CONFIG.SOCIAL.whatsapp ? `<a href="${CONFIG.SOCIAL.whatsapp}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Comunidade WhatsApp</a>` : ''}
-      ${CONFIG.SOCIAL.youtube ? `<a href="${CONFIG.SOCIAL.youtube}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">YouTube</a>` : ''}
+      ${CONFIG.SOCIAL.instagram ? `<a href="${CONFIG.SOCIAL.instagram}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram ↗</a>` : ''}
+      ${CONFIG.SOCIAL.whatsapp ? `<a href="${CONFIG.SOCIAL.whatsapp}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Comunidade WhatsApp ↗</a>` : ''}
+      ${CONFIG.SOCIAL.youtube ? `<a href="${CONFIG.SOCIAL.youtube}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">YouTube ↗</a>` : ''}
     `;
   }
+  document.getElementById("btn-footer-copy-email")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("ca.eca2.uergs@gmail.com");
+      showToast("E-mail oficial copiado: ca.eca2.uergs@gmail.com");
+    } catch {
+      showToast("E-mail oficial: ca.eca2.uergs@gmail.com");
+    }
+  });
+  document.getElementById("btn-back-to-top")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   // Escuta mudanças de sessão de usuário
   onAuth((auth) => {
