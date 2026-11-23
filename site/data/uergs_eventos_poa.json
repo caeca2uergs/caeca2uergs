@@ -1,10 +1,22 @@
 {
-  "updated_at": "2026-11-16T08:24:15.178Z",
+  "updated_at": "2026-11-23T17:30:21.670Z",
   "source_url": "https://www.uergs.edu.br/agenda",
   "campus_filter": "Porto Alegre / Campus Central (Washington Luiz)",
   "total_scraped_global": 300,
-  "total_filtered_poa": 148,
+  "total_filtered_poa": 147,
   "events": [
+    {
+      "id": "uergs-uergs-em-cena",
+      "titulo": "Uergs em Cena",
+      "link": "https://www.uergs.edu.br/uergs-em-cena",
+      "imagem": "https://www.uergs.edu.br/upload/recortes/202611/19171850_156648_MD.jpg",
+      "local": "Porto Alegre - UERGS",
+      "dataExibicao": "27 Nov. 2026",
+      "isoDateTime": "2026-11-27T00:00:00-0300",
+      "inscrições": "",
+      "categoria": "Apresentações Artísticas e Espetáculos",
+      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
+    },
     {
       "id": "uergs-grand-prix-uergs-2026",
       "titulo": "Grand Prix Uergs 2026",
@@ -15,6 +27,18 @@
       "isoDateTime": "2026-11-26T17:00:00-0300",
       "inscrições": "",
       "categoria": "Competições",
+      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
+    },
+    {
+      "id": "uergs-4-samis",
+      "titulo": "4º Samis - Salão Acadêmico Missioneiro",
+      "link": "https://www.uergs.edu.br/4-samis",
+      "imagem": "img/hero_estudantes.jpg",
+      "local": "Porto Alegre - UERGS",
+      "dataExibicao": "De 23 a 27 Nov. 2026",
+      "isoDateTime": "2026-11-23T00:00:00-0300",
+      "inscrições": "",
+      "categoria": "Salões",
       "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
     },
     {
@@ -1741,42 +1765,6 @@
       "local": "Porto Alegre - UERGS",
       "dataExibicao": "02 Fev. 2023 às 19h00min",
       "isoDateTime": "2023-02-02T19:00:00-0300",
-      "inscrições": "",
-      "categoria": "Evento Geral",
-      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
-    },
-    {
-      "id": "uergs-webinario-internacional-de-ciencia-e-tecnologia-em-alimentos",
-      "titulo": "Webinário Internacional de Ciência e Tecnologia em Alimentos (PPGCTA UFSM, UERGS e IFSUL)",
-      "link": "https://www.uergs.edu.br/webinario-internacional-de-ciencia-e-tecnologia-em-alimentos",
-      "imagem": "https://www.uergs.edu.br/upload/recortes/202212/06082249_122880_MD.jpeg",
-      "local": "Porto Alegre - UERGS",
-      "dataExibicao": "De 14 a 15 Dez. 2022",
-      "isoDateTime": "2022-12-14T08:00:00-0300",
-      "inscrições": "",
-      "categoria": "Evento Geral",
-      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
-    },
-    {
-      "id": "uergs-seminario-da-especializacao-em-educacao-musical-2022",
-      "titulo": "Seminário da Especialização em Educação Musical – 2022",
-      "link": "https://www.uergs.edu.br/seminario-da-especializacao-em-educacao-musical-2022",
-      "imagem": "https://www.uergs.edu.br/upload/recortes/202212/09162132_123364_MD.jpg",
-      "local": "Porto Alegre - UERGS",
-      "dataExibicao": "De 10 a 17 Dez. 2022",
-      "isoDateTime": "2022-12-10T00:00:00-0300",
-      "inscrições": "",
-      "categoria": "Evento Geral",
-      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
-    },
-    {
-      "id": "uergs-conversa-entre-ceps-pesquisa-em-ambiente-virtual",
-      "titulo": "Conversa entre CEPs: Pesquisa em Ambiente Virtual",
-      "link": "https://www.uergs.edu.br/conversa-entre-ceps-pesquisa-em-ambiente-virtual",
-      "imagem": "https://www.uergs.edu.br/upload/recortes/202212/06081213_122861_MD.png",
-      "local": "Porto Alegre - UERGS",
-      "dataExibicao": "06 Dez. 2022 às 14h30min",
-      "isoDateTime": "2022-12-06T14:30:00-0300",
       "inscrições": "",
       "categoria": "Evento Geral",
       "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
