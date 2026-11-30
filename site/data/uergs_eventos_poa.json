@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-23T17:30:21.670Z",
+  "updated_at": "2026-11-30T18:30:27.990Z",
   "source_url": "https://www.uergs.edu.br/agenda",
   "campus_filter": "Porto Alegre / Campus Central (Washington Luiz)",
   "total_scraped_global": 300,
@@ -33,7 +33,7 @@
       "id": "uergs-4-samis",
       "titulo": "4º Samis - Salão Acadêmico Missioneiro",
       "link": "https://www.uergs.edu.br/4-samis",
-      "imagem": "img/hero_estudantes.jpg",
+      "imagem": "https://www.uergs.edu.br/upload/recortes/202611/23144923_156669_MD.png",
       "local": "Porto Alegre - UERGS",
       "dataExibicao": "De 23 a 27 Nov. 2026",
       "isoDateTime": "2026-11-23T00:00:00-0300",
