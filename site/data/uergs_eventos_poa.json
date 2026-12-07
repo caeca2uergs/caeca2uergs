@@ -1,10 +1,22 @@
 {
-  "updated_at": "2026-11-30T18:30:27.990Z",
+  "updated_at": "2026-12-07T18:35:51.196Z",
   "source_url": "https://www.uergs.edu.br/agenda",
   "campus_filter": "Porto Alegre / Campus Central (Washington Luiz)",
   "total_scraped_global": 300,
   "total_filtered_poa": 147,
   "events": [
+    {
+      "id": "uergs-proximo-passo-2026",
+      "titulo": "Próximo Passo UERGS",
+      "link": "https://www.uergs.edu.br/proximo-passo-2026",
+      "imagem": "https://www.uergs.edu.br/upload/recortes/202612/01151911_156798_MD.png",
+      "local": "Campus Central Uergs - Porto Alegre",
+      "dataExibicao": "04 Dez. 2026 às 14h00min",
+      "isoDateTime": "2026-12-04T14:00:00-0300",
+      "inscrições": "",
+      "categoria": "Encontros, Colóquios e Debates",
+      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
+    },
     {
       "id": "uergs-uergs-em-cena",
       "titulo": "Uergs em Cena",
@@ -1753,18 +1765,6 @@
       "local": "Porto Alegre - UERGS",
       "dataExibicao": "10 Fev. 2023 às 19h00min",
       "isoDateTime": "2023-02-10T19:00:00-0300",
-      "inscrições": "",
-      "categoria": "Evento Geral",
-      "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
-    },
-    {
-      "id": "uergs-ciclo-palestras-upcycling",
-      "titulo": "Ciclo de palestras - Curso de Especialização em Inovação e Tecnologia para Alimentos e Bebidas",
-      "link": "https://www.uergs.edu.br/ciclo-palestras-upcycling",
-      "imagem": "https://www.uergs.edu.br/upload/recortes/202301/25164222_124378_MD.jpg",
-      "local": "Porto Alegre - UERGS",
-      "dataExibicao": "02 Fev. 2023 às 19h00min",
-      "isoDateTime": "2023-02-02T19:00:00-0300",
       "inscrições": "",
       "categoria": "Evento Geral",
       "origem": "UERGS Oficial (Campus Porto Alegre / Central)"
